@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .env
 .venv/
 venv/
@@ -9,3 +10,14 @@ workspaces/
 *.zip
 
 .env
+=======
+﻿.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+data/*
+!data/.gitkeep
+*.zip
+>>>>>>> 7eebdd26770f4ea8aaab3991d553201c537db0f2

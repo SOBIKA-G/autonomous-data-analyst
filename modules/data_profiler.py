@@ -46,6 +46,7 @@ def datetime_summary(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"column": cols,
                          "min": [df[c].min() for c in cols],
                          "max": [df[c].max() for c in cols]}) if len(cols) else pd.DataFrame()
+<<<<<<< HEAD
 
 
 def overview_table(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -61,3 +62,5 @@ def overview_table(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
             "memory (MB)": round(df.memory_usage(deep=True).sum() / 1e6, 2),
         })
     return pd.DataFrame(rows)
+=======
+>>>>>>> 7eebdd26770f4ea8aaab3991d553201c537db0f2
