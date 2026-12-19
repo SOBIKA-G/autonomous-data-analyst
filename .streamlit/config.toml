@@ -1,0 +1,9 @@
+[server]
+maxUploadSize = 2000   # MB per file (Streamlit default is 200). Real limit is your RAM.
+
+[theme]
+primaryColor = "#4F46E5"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
