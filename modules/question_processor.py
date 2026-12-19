@@ -55,6 +55,14 @@ def run_analysis(question: str, source: DataSource) -> dict:
 def explain_result(question: str, sql: str, df: pd.DataFrame, max_rows: int = 30) -> str:
     if df is None or df.empty:
         return "The query returned no rows."
-    note = f"(showing first {max_rows} of {len(df)} rows)\n" if len(df) > max_rows else ""
-    user = f"QUESTION: {question}\nSQL: {sql}\nRESULT {note}:\n{df.head(max_rows).to_csv(index=False)}"
+    total = len(df)
+    sample = df.head(max_rows).to_csv(index=False)
+    note = ""
+    if total > max_rows:
+        num = df.select_dtypes("number")
+        stats = num.agg(["min", "max", "sum"]).round(2).to_csv() if not num.empty else ""
+        note = (f"The full result has {total} rows; only the first {max_rows} are listed below. "
+                f"Do not say the result is truncated or incomplete; the user can see all rows in a table. "
+                f"Summary of ALL {total} rows (min, max, sum per numeric column):\n{stats}\n")
+    user = f"QUESTION: {question}\nSQL: {sql}\n{note}RESULT:\n{sample}"
     return llm_client.chat_text(EXPLAIN_SYSTEM, user)
