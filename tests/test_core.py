@@ -71,7 +71,6 @@ def test_cte_and_monthly(tables):
 def test_unsafe_sql_blocked(sql, tables):
     with pytest.raises(UnsafeSQLError):
         validate_sql(sql, set(tables))
-<<<<<<< HEAD
 
 
 # ---- data source abstraction + analyst flow (LLM mocked) ----
@@ -114,5 +113,3 @@ def test_unanswerable_returns_empty_sql(tables, monkeypatch):
     monkeypatch.setattr(qp.llm_client, "chat_json", lambda s, u: {"sql": "", "note": "no such column"})
     res = qp.run_analysis("monthly revenue by department", FileSource(tables))
     assert res["sql"] == "" and res["note"]
-=======
->>>>>>> 7eebdd26770f4ea8aaab3991d553201c537db0f2

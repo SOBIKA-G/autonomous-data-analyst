@@ -8,7 +8,4 @@ sqlglot>=25.0
 openai>=1.40
 python-dotenv>=1.0
 pytest>=8.0
-<<<<<<< HEAD
 pyarrow>=15.0
-=======
->>>>>>> 7eebdd26770f4ea8aaab3991d553201c537db0f2
